@@ -32,7 +32,7 @@ unset _tynet_fivetran_jdk
 [[ -d $HOME/.rd/bin ]] && path=( $HOME/.rd/bin $path )
 
 # Homebrew openssl ahead of the system one.
-[[ -d $TYNET_BREW/opt/openssl/bin ]] && path=( $TYNET_BREW/opt/openssl/bin $path )
+[[ -d $HOMEBREW_PREFIX/opt/openssl/bin ]] && path=( $HOMEBREW_PREFIX/opt/openssl/bin $path )
 
 # Google Cloud SDK: path + completion (compinit has already run by now).
 if [[ -d $HOME/google-cloud-sdk ]]; then
