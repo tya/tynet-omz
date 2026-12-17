@@ -11,6 +11,19 @@
 # solarized ls colours (BSD ls)
 export LSCOLORS=exfxfeaeBxxehehbadacea
 
+# Homebrew environment, fork-free replacement for `eval "$(brew shellenv)"`
+# in ~/.zprofile (that forks brew on every login). Fixed Apple-silicon paths;
+# no-op if the environment is already set (e.g. a login shell that still runs
+# shellenv) or Homebrew isn't at /opt/homebrew. Interactive shells only —
+# init.zsh returns early otherwise. fpath is handled in lib/plugins.zsh.
+if [[ -z $HOMEBREW_PREFIX && -d /opt/homebrew ]]; then
+  export HOMEBREW_PREFIX=/opt/homebrew
+  export HOMEBREW_CELLAR=/opt/homebrew/Cellar
+  export HOMEBREW_REPOSITORY=/opt/homebrew
+  path=( /opt/homebrew/bin /opt/homebrew/sbin $path )
+  export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
+fi
+
 # ============================================================================
 # aliases — BSD ls
 # ============================================================================
