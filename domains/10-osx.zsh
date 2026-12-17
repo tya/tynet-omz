@@ -11,12 +11,6 @@
 # solarized ls colours (BSD ls)
 export LSCOLORS=exfxfeaeBxxehehbadacea
 
-# Homebrew environment, moved here from ~/.zprofile. Costs one `brew shellenv`
-# fork (~20ms) per shell — a deliberate exception to the no-fork rule, in
-# exchange for brew keeping PATH/MANPATH/INFOPATH/fpath details correct.
-# No-op if the environment is already set or Homebrew isn't installed.
-[[ -z $HOMEBREW_PREFIX && -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
-
 # ============================================================================
 # aliases — BSD ls
 # ============================================================================

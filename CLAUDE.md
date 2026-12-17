@@ -49,11 +49,12 @@ of these intentional changes, not a bug:
 
 ### `lib/`
 
-- **plugins.zsh** — prepends completion dirs to `fpath`
-  (`$TYNET_BREW/share/zsh-completions`, `.../zsh/site-functions`,
-  `$TYNET_HOME/functions`); `$TYNET_BREW` is hardcoded to `${HOMEBREW_PREFIX:-/opt/homebrew}`
-  (no `brew --prefix` fork — `brew shellenv` runs in `~/.zprofile`). Defines
-  `tynet_load_fsh`. Autoloads extensionless files in `functions/`.
+- **plugins.zsh** — first sets the Homebrew environment with a guarded
+  `eval "$(/opt/homebrew/bin/brew shellenv)"` (one ~20ms fork; no-op if
+  `HOMEBREW_PREFIX` is already set, e.g. by `~/.zprofile`), then prepends completion
+  dirs to `fpath` (`$HOMEBREW_PREFIX/share/zsh-completions`, `.../zsh/site-functions`,
+  `$TYNET_HOME/functions`). Defines `tynet_load_fsh`. Autoloads extensionless files
+  in `functions/`.
 - **compinit.zsh** — `compinit -C` (trust cache) unless the dump is missing or
   >24h old, in which case a full `compinit` runs and `touch`es the dump. Byte-compiles
   the dump to `.zwc` in the background when stale. Then completion `zstyle`s and a
